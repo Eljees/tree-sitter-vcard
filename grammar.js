@@ -13,8 +13,7 @@ module.exports = grammar({
   extras: ($) => ["\r\n", "\n"],
 
   rules: {
-    source_file: ($) =>
-      seq(repeat(seq($.property, choice("\r\n", "\n"))), optional($.property)),
+    source_file: ($) => seq(repeat(seq($.property, choice("\r\n", "\n"))), optional($.property)),
 
     _line_continuation: ($) => choice("\r\n ", "\n ", "\r\n\t", "\n\t"),
 
@@ -33,16 +32,9 @@ module.exports = grammar({
 
     property_value: ($) => repeat1(choice(/[^,\r\n]/, $._line_continuation)),
 
-    parameter: ($) =>
-      seq(
-        $.parameter_name,
-        "=",
-        $.parameter_value,
-        repeat(seq(",", $.parameter_value)),
-      ),
+    parameter: ($) => seq($.parameter_name, "=", $.parameter_value, repeat(seq(",", $.parameter_value))),
 
-    parameter_name: ($) =>
-      repeat1(choice(/[A-Za-z0-9-]/, $._line_continuation)),
+    parameter_name: ($) => repeat1(choice(/[A-Za-z0-9-]/, $._line_continuation)),
 
     parameter_value: ($) =>
       choice(
